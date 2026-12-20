@@ -23,6 +23,13 @@ struct PolyphonyApp: App {
         .defaultLaunchBehavior(.presented)
         .restorationBehavior(.disabled)
 
+        Window("Acoustic Lab", id: "acoustic") {
+            AcousticLabView()
+                .environment(appDelegate.sensor)
+        }
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+
         MenuBarExtra {
             MenuBarContent()
                 .environment(appDelegate.listener)
@@ -36,10 +43,16 @@ struct PolyphonyApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     /// Owned here (not by a view) so "Hey Polly" keeps working with the window closed.
     let listener = PollyListener()
+    /// Experimental acoustic gesture sensing (see the Acoustic Lab window).
+    let sensor = AcousticSensor()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         UNUserNotificationCenter.current().delegate = self
         listener.startIfEnabled()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        sensor.stop()
     }
 
     /// Keep running in the menu bar so Polly can still hear you.

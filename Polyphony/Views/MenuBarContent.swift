@@ -47,6 +47,10 @@ struct MenuBarContent: View {
             }
             Divider()
         }
+        Button("Acoustic Lab (experimental)…") {
+            openWindow(id: "acoustic")
+            NSApp.activate()
+        }
         Button("Open Polyphony") {
             openWindow(id: "main")
             NSApp.activate()
