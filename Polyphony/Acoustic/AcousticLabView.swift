@@ -17,10 +17,10 @@ struct AcousticLabView: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 toneCheck
-                controls(sensor: $sensor)
-                spectrumSection
-                waterfallSection
                 gestureSection
+                waterfallSection
+                spectrumSection
+                controls(sensor: $sensor)
                 actionsSection
             }
             .padding(20)
@@ -218,10 +218,10 @@ struct AcousticLabView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     if sensor.events.isEmpty {
-                        Text("Wave a hand toward and away from the screen, about 20–40 cm above the keyboard.")
+                        Text("Try: swipe or wave a hand over the keyboard (20–40 cm up), push toward the screen, or snap your fingers. Works best near the speakers by the hinge, in a quiet room.")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(sensor.events.prefix(6)) { event in
+                    ForEach(sensor.events.prefix(5)) { event in
                         Label {
                             HStack(spacing: 6) {
                                 Text(event.gesture.title)

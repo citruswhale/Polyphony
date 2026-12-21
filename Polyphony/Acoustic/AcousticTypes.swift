@@ -15,6 +15,9 @@ nonisolated enum AcousticGesture: String, CaseIterable, Identifiable, Sendable {
     case pull        // hand moves away from the Mac
     case swipeRight  // toward, then away
     case swipeLeft   // away, then toward
+    case wave        // repeated toward/away, like waving hello
+    case snap        // finger snap or sharp tap
+    case doubleSnap  // two snaps in quick succession
 
     var id: String { rawValue }
 
@@ -24,6 +27,9 @@ nonisolated enum AcousticGesture: String, CaseIterable, Identifiable, Sendable {
         case .pull: "Pull away"
         case .swipeRight: "Swipe right"
         case .swipeLeft: "Swipe left"
+        case .wave: "Wave"
+        case .snap: "Snap / tap"
+        case .doubleSnap: "Double snap"
         }
     }
 
@@ -33,6 +39,9 @@ nonisolated enum AcousticGesture: String, CaseIterable, Identifiable, Sendable {
         case .pull: "arrow.down.backward.circle.fill"
         case .swipeRight: "arrow.right.circle.fill"
         case .swipeLeft: "arrow.left.circle.fill"
+        case .wave: "hand.wave.fill"
+        case .snap: "bolt.circle.fill"
+        case .doubleSnap: "bolt.horizontal.circle.fill"
         }
     }
 }
@@ -87,9 +96,10 @@ nonisolated struct AnalysisResult: Sendable {
 /// Settings read by the real-time audio threads, guarded by a lock.
 nonisolated final class AcousticSettings: @unchecked Sendable {
     struct Values: Sendable {
-        var carrierHz: Double = 19_000
-        var volume: Float = 0.5
-        var sensitivity: Float = 1.0
+        // Defaults tuned from the first round of testing on a MacBook.
+        var carrierHz: Double = 20_000
+        var volume: Float = 0.55
+        var sensitivity: Float = 1.3
     }
 
     private let lock = OSAllocatedUnfairLock(initialState: Values())

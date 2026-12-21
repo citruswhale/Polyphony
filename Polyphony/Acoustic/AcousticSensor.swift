@@ -73,11 +73,11 @@ final class AcousticSensor {
 
     init() {
         let storedCarrier = defaults.double(forKey: "acoustic.carrierHz")
-        carrierHz = storedCarrier > 0 ? storedCarrier : 19_000
+        carrierHz = storedCarrier > 0 ? storedCarrier : 20_000
         let storedVolume = defaults.double(forKey: "acoustic.volume")
-        volume = storedVolume > 0 ? storedVolume : 0.5
+        volume = storedVolume > 0 ? storedVolume : 0.55
         let storedSensitivity = defaults.double(forKey: "acoustic.sensitivity")
-        sensitivity = storedSensitivity > 0 ? storedSensitivity : 1.0
+        sensitivity = storedSensitivity > 0 ? storedSensitivity : 1.3
         flipSwipes = defaults.bool(forKey: "acoustic.flip")
         for gesture in AcousticGesture.allCases {
             if let raw = defaults.string(forKey: "acoustic.action.\(gesture.rawValue)"),
