@@ -167,14 +167,14 @@ final class PollyListener {
         guard !normalized.isEmpty else { return }
 
         guard Date.now >= ignoreTranscriptsUntil else {
-            logger.debug("Ignored own speech: \(transcript, privacy: .public)")
+            logger.debug("Ignored speech while Polly was talking")
             return
         }
-        logger.info("Heard: \(transcript, privacy: .public)")
 
         // The wake word always starts a fresh request.
         if let afterWakeWord = VoiceCommandParser.textAfterWakeWord(in: normalized) {
             lastHeard = transcript
+            logger.info("Heard command: \(transcript, privacy: .private)")
             pending = .none
             if afterWakeWord.isEmpty {
                 // Just "Hey Polly" — the rest of the sentence often arrives as a
@@ -198,10 +198,12 @@ final class PollyListener {
             return
         case .command(let until) where until > .now:
             lastHeard = transcript
+            logger.info("Heard command: \(transcript, privacy: .private)")
             pending = .none
             await perform(VoiceCommandParser.command(from: normalized))
         case .minutes(let until, let retried) where until > .now:
             lastHeard = transcript
+            logger.info("Heard command: \(transcript, privacy: .private)")
             pending = .none
             if VoiceCommandParser.isCancel(normalized) {
                 await reply("Okay, no problem.")
@@ -215,6 +217,7 @@ final class PollyListener {
             }
         case .ide(let until) where until > .now:
             lastHeard = transcript
+            logger.info("Heard command: \(transcript, privacy: .private)")
             pending = .none
             await setIDE(spokenName: normalized)
         default:
